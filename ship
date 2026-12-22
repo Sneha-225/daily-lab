@@ -1,0 +1,63 @@
+#!/bin/zsh
+# ship — put today's work on GitHub in one step.
+#   ./ship "rotating a cube in 3 views"         newest image in drop/ + a note
+#   ./ship -l experiments/001-squeeze-grammar "tap vs hold toy"   a code experiment
+set -e
+setopt extendedglob
+cd "${0:A:h}"
+
+# ---- first run: who are you on GitHub ----
+if ! git config user.email >/dev/null; then
+  echo "First-time setup (only once)."
+  read "gh?  GitHub username: "
+  echo "  GitHub → Settings → Emails → copy the address ending in @users.noreply.github.com"
+  read "em?  Paste it here: "
+  git config user.name "$gh"
+  git config user.email "$em"
+  git remote get-url origin >/dev/null 2>&1 || git remote add origin "git@github.com:$gh/daily-lab.git"
+  echo "  Saved. Commits will count on your graph as $gh."
+fi
+
+link=""
+if [[ "$1" == "-l" ]]; then link="$2"; shift 2; fi
+note="$*"
+
+imgs=(drop/*.(#i)(jpg|jpeg|png|heic)(N.om))
+img="${imgs[1]}"
+
+if [[ -z "$img" && -z "$link" ]]; then
+  echo "Nothing to ship: AirDrop today's sketch into daily-lab/drop/ first"
+  echo "(or ship code with: ./ship -l experiments/NAME \"note\")."
+  exit 1
+fi
+[[ -z "$note" ]] && read "note?What did you make today (one line)? "
+
+today=$(date +%F)
+out=""
+if [[ -n "$img" ]]; then
+  out="days/$today.jpg"; n=2
+  while [[ -e "$out" ]]; do out="days/$today-$n.jpg"; n=$((n+1)); done
+  sips -s format jpeg -s formatOptions 82 -Z 1600 "$img" --out "$out" >/dev/null
+  rm "$img"
+fi
+
+day=$(python3 -I - "$today" "$out" "$note" "$link" <<'PY'
+import json, sys
+date, img, note, link = sys.argv[1:]
+d = json.load(open("days.json"))
+day = len({e["date"] for e in d} | {date})
+d.append({"day": day, "date": date, "img": img or None, "note": note, "link": link or None})
+json.dump(d, open("days.json", "w"), indent=1, ensure_ascii=False)
+print(day)
+PY
+)
+
+git add -A
+git commit -qm "Day $day · $note"
+echo "Committed: Day $day · $note"
+if git push -q -u origin main 2>/dev/null; then
+  echo "Pushed. Today is green."
+else
+  echo "Saved locally, but the push failed (no internet, or GitHub not connected yet)."
+  echo "It will go up with the next ship. Setup help: README.md → 'Connect GitHub'."
+fi

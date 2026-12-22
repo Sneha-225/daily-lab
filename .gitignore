@@ -1,0 +1,9 @@
+drop/
+.DS_Store
+Icon?
+
+# Grove has its own repo (Sneha-225/Grove)
+Grove-main/
+grove-new-tab/
+grove-new-tab-main/
+grove-new-tab-main.zip

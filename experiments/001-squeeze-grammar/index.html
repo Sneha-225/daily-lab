@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squeeze Grammar</title>
+<style>
+:root { --bg:#0b0b0c; --ink:#f2f2f3; --muted:#8a8a90; --line:#26262a; --hold:#f2f2f3; --tap:#82a8ff; --dbl:#e0784f; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--bg); color:var(--ink); font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; min-height:100vh; padding:56px 16px; -webkit-font-smoothing:antialiased; user-select:none; }
+main { max-width:760px; margin:0 auto; }
+.k { font-size:14px; color:var(--muted); }
+h1 { font-size:clamp(34px, 6vw, 56px); letter-spacing:-0.04em; line-height:1.02; margin:10px 0 14px; }
+p { color:var(--muted); font-size:16px; line-height:1.5; max-width:540px; }
+.pad { margin:44px auto 26px; width:min(300px, 80vw); aspect-ratio:1; border-radius:50%; background:#151517; border:1px solid var(--line); display:grid; place-items:center; cursor:pointer; touch-action:none; position:relative; transition:transform .08s; }
+.pad.down { transform:scale(.94); }
+.pad svg { position:absolute; inset:-8px; width:calc(100% + 16px); height:calc(100% + 16px); transform:rotate(-90deg); }
+#out { font-size:30px; font-weight:600; letter-spacing:-0.02em; text-align:center; }
+#out small { display:block; font-size:14px; color:var(--muted); font-weight:400; margin-top:4px; letter-spacing:0; }
+.tl { position:relative; height:72px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:10px; overflow:hidden; }
+.tl .b { position:absolute; top:22px; height:28px; border-radius:4px; }
+.tl .lab { position:absolute; bottom:4px; font-size:11px; color:var(--muted); }
+.legend { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:16px; font-size:14px; color:var(--muted); }
+.legend b { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; }
+</style>
+</head>
+<body>
+<main>
+ <div class="k">Daily Lab · 001</div>
+ <h1>Squeeze grammar</h1>
+ <p>The three timings behind Trace’s squeeze, as something you can press. A tap is under 250&nbsp;ms, a second tap within 500&nbsp;ms is a double, and holding past 400&nbsp;ms starts a question. Press the circle, or hold the space bar.</p>
+ <div class="pad" id="pad"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#f2f2f3" stroke-width="1.6" stroke-dasharray="301.6" stroke-dashoffset="301.6" id="ring"/></svg><div id="out">Press<small>tap · double · hold</small></div></div>
+ <div class="tl" id="tl"></div>
+ <div class="legend"><span><b style="background:var(--tap)"></b>Squeeze · start, pause</span><span><b style="background:var(--dbl)"></b>Double · hint</span><span><b style="background:var(--hold)"></b>Hold · ask</span><span>Last 6 seconds</span></div>
+</main>
+<script>
+const TAP = 250, DBL = 500, HOLD = 400, WIN = 6000;
+const pad = document.getElementById("pad"), out = document.getElementById("out"), ring = document.getElementById("ring"), tl = document.getElementById("tl");
+let downAt = 0, lastTapEnd = -1e9, pendingTap = null, holding = false, raf, presses = [];
+const say = (t, s, c) => { out.innerHTML = `<span style="color:${c}">${t}</span><small>${s}</small>`; };
+
+function down() {
+  if (downAt) return;
+  downAt = performance.now(); pad.classList.add("down"); holding = false;
+  const tick = () => {
+    const held = performance.now() - downAt;
+    ring.style.strokeDashoffset = 301.6 * (1 - Math.min(1, held / HOLD));
+    if (held >= HOLD && !holding) { holding = true; clearTimeout(pendingTap); pendingTap = null; say("Hold", "listening… let go to send", "var(--hold)"); }
+    raf = requestAnimationFrame(tick);
+  };
+  tick();
+}
+function up() {
+  if (!downAt) return;
+  const now = performance.now(), dur = now - downAt;
+  cancelAnimationFrame(raf); pad.classList.remove("down"); ring.style.strokeDashoffset = 301.6;
+  let kind = null;
+  if (holding) { kind = "hold"; say("Sent", `held ${Math.round(dur)} ms`, "var(--hold)"); }
+  else if (dur < TAP) {
+    if (pendingTap && downAt - lastTapEnd < DBL) {
+      clearTimeout(pendingTap); pendingTap = null; kind = "dbl";
+      say("Double", `gap ${Math.round(downAt - lastTapEnd)} ms · hint`, "var(--dbl)");
+    } else {
+      kind = "tap";
+      pendingTap = setTimeout(() => { pendingTap = null; say("Squeeze", "start / pause", "var(--tap)"); }, DBL);
+      say("…", "waiting for a second tap", "var(--muted)");
+    }
+    lastTapEnd = now;
+  } else { say("Too long for a tap", `${Math.round(dur)} ms · too short to ask`, "var(--muted)"); kind = "none"; }
+  presses.push({ s: downAt, e: now, kind });
+  downAt = 0;
+}
+pad.addEventListener("pointerdown", e => { e.preventDefault(); down(); });
+addEventListener("pointerup", up); addEventListener("pointercancel", up);
+addEventListener("keydown", e => { if (e.code === "Space" && !e.repeat) { e.preventDefault(); down(); } });
+addEventListener("keyup", e => { if (e.code === "Space") up(); });
+
+const col = { tap:"var(--tap)", dbl:"var(--dbl)", hold:"var(--hold)", none:"#3a3a40" };
+(function draw() {
+  const now = performance.now(), w = tl.clientWidth, x = t => w - (now - t) / WIN * w;
+  presses = presses.filter(p => now - p.e < WIN);
+  let h = presses.map(p => `<div class="b" style="left:${x(p.s)}px;width:${Math.max(2, x(p.e) - x(p.s))}px;background:${col[p.kind]}"></div>`).join("");
+  if (downAt) h += `<div class="b" style="left:${x(downAt)}px;width:${Math.max(2, w - x(downAt))}px;background:${holding ? col.hold : "#55555c"}"></div>`;
+  for (let s = 1; s < 6; s++) h += `<span class="lab" style="left:${w - s / 6 * w + 4}px">−${s}s</span>`;
+  tl.innerHTML = h;
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
