@@ -5,5 +5,12 @@
   "img": "experiments/td-01-lfo-circle/lfo-circle.gif",
   "note": "TouchDesigner day 1: a circle moving left and right, driven by an LFO CHOP",
   "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-01-lfo-circle"
+ },
+ {
+  "day": 2,
+  "date": "2026-12-23",
+  "img": "experiments/td-02-noise-gradient/noise-gradient.gif",
+  "note": "TouchDesigner day 2: flowing noise gradient (Noise + Ramp + Lookup), masked into the moving circle",
+  "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-02-noise-gradient"
  }
 ]
