@@ -12,5 +12,12 @@
   "img": "experiments/td-02-noise-gradient/noise-gradient.gif",
   "note": "TouchDesigner day 2: flowing noise gradient (Noise + Ramp + Lookup), masked into the moving circle",
   "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-02-noise-gradient"
+ },
+ {
+  "day": 2,
+  "date": "2026-12-23",
+  "img": "days/2026-12-23.jpg",
+  "note": "AI pattern storyboard: Prompt details (shapeof.ai): see the prompt behind an AI image, copy it, remix it",
+  "link": null
  }
 ]
