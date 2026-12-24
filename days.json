@@ -19,5 +19,12 @@
   "img": "days/2026-12-23.jpg",
   "note": "AI pattern storyboard: Prompt details (shapeof.ai): see the prompt behind an AI image, copy it, remix it",
   "link": null
+ },
+ {
+  "day": 3,
+  "date": "2026-12-24",
+  "img": "experiments/td-03-webcam-ball/webcam-ball.gif",
+  "note": "TouchDesigner day 3: live webcam (blurred, darkened, mirrored) with the gradient ball composited on top",
+  "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-03-webcam-ball"
  }
 ]
