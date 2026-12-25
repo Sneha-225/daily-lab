@@ -26,5 +26,12 @@
   "img": "experiments/td-03-webcam-ball/webcam-ball.gif",
   "note": "TouchDesigner day 3: live webcam (blurred, darkened, mirrored) with the gradient ball composited on top",
   "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-03-webcam-ball"
+ },
+ {
+  "day": 4,
+  "date": "2026-12-25",
+  "img": "experiments/td-04-feedback-trails/feedback-trails.gif",
+  "note": "TouchDesigner day 4: Feedback TOP motion trails, the gradient ball leaves ghosts as it moves",
+  "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-04-feedback-trails"
  }
 ]
