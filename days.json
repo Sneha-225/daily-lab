@@ -33,5 +33,12 @@
   "img": "experiments/td-04-feedback-trails/feedback-trails.gif",
   "note": "TouchDesigner day 4: Feedback TOP motion trails, the gradient ball leaves ghosts as it moves",
   "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-04-feedback-trails"
+ },
+ {
+  "day": 5,
+  "date": "2026-12-26",
+  "img": "experiments/td-05-fingertip-circle/fingertip-circle.gif",
+  "note": "TouchDesigner day 5: MediaPipe hand tracking, the circle follows my index fingertip over a blurred webcam",
+  "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-05-fingertip-circle"
  }
 ]
