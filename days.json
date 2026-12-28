@@ -47,5 +47,12 @@
   "img": "experiments/td-06-hand-trails/hand-trails.gif",
   "note": "TouchDesigner day 6: feedback trails that follow my index fingertip, drawing with light over a blurred webcam",
   "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-06-hand-trails"
+ },
+ {
+  "day": 7,
+  "date": "2026-12-28",
+  "img": "experiments/td-07-instancing/instancing.gif",
+  "note": "TouchDesigner day 7: instancing, one circle drawn 100 times on a grid, breathing with an LFO",
+  "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-07-instancing"
  }
 ]
