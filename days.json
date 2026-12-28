@@ -40,5 +40,12 @@
   "img": "experiments/td-05-fingertip-circle/fingertip-circle.gif",
   "note": "TouchDesigner day 5: MediaPipe hand tracking, the circle follows my index fingertip over a blurred webcam",
   "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-05-fingertip-circle"
+ },
+ {
+  "day": 6,
+  "date": "2026-12-28",
+  "img": "experiments/td-06-hand-trails/hand-trails.gif",
+  "note": "TouchDesigner day 6: feedback trails that follow my index fingertip, drawing with light over a blurred webcam",
+  "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-06-hand-trails"
  }
 ]
