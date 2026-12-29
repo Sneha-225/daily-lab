@@ -54,5 +54,12 @@
   "img": "experiments/td-07-instancing/instancing.gif",
   "note": "TouchDesigner day 7: instancing, one circle drawn 100 times on a grid, breathing with an LFO",
   "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-07-instancing"
+ },
+ {
+  "day": 8,
+  "date": "2026-12-29",
+  "img": "experiments/td-08-hand-embers/hand-embers.gif",
+  "note": "TouchDesigner day 8: 625 dots that glow and grow like embers around my fingertip",
+  "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-08-hand-embers"
  }
 ]
