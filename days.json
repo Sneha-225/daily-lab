@@ -61,5 +61,12 @@
   "img": "experiments/td-08-hand-embers/hand-embers.gif",
   "note": "TouchDesigner day 8: 625 dots that glow and grow like embers around my fingertip",
   "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-08-hand-embers"
+ },
+ {
+  "day": 9,
+  "date": "2026-12-30",
+  "img": "experiments/td-09-voice-pulse/voice-pulse.gif",
+  "note": "TouchDesigner day 9: two circles that grow and shrink with my voice, live from the microphone",
+  "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-09-voice-pulse"
  }
 ]
