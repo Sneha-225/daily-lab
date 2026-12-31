@@ -68,5 +68,12 @@
   "img": "experiments/td-09-voice-pulse/voice-pulse.gif",
   "note": "TouchDesigner day 9: two circles that grow and shrink with my voice, live from the microphone",
   "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-09-voice-pulse"
+ },
+ {
+  "day": 10,
+  "date": "2026-12-31",
+  "img": "experiments/td-10-hand-pulse/hand-pulse.gif",
+  "note": "TouchDesigner day 10: Hand Pulse v1, 625 dots that glow around my fingertip and leave a fading trail",
+  "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-10-hand-pulse"
  }
 ]
