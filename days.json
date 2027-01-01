@@ -75,5 +75,12 @@
   "img": "experiments/td-10-hand-pulse/hand-pulse.gif",
   "note": "TouchDesigner day 10: Hand Pulse v1, 625 dots that glow around my fingertip and leave a fading trail",
   "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-10-hand-pulse"
+ },
+ {
+  "day": 11,
+  "date": "2027-01-01",
+  "img": "experiments/td-11-hand-pulse-colours/hand-pulse-ocean.gif",
+  "note": "TouchDesigner day 11: Hand Pulse in ocean blue with a longer tail, plus a web page with four colour moods",
+  "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-11-hand-pulse-colours"
  }
 ]
