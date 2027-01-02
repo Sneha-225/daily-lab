@@ -82,5 +82,12 @@
   "img": "experiments/td-11-hand-pulse-colours/hand-pulse-ocean.gif",
   "note": "TouchDesigner day 11: Hand Pulse in ocean blue with a longer tail, plus a web page with four colour moods",
   "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-11-hand-pulse-colours"
+ },
+ {
+  "day": 12,
+  "date": "2027-01-02",
+  "img": "experiments/td-12-moon-bars/moon-bars.gif",
+  "note": "TouchDesigner day 12: moonlight over Milan, 90 days of my own data as 90 rising bars",
+  "link": "https://github.com/Sneha-225/daily-lab/tree/main/experiments/td-12-moon-bars"
  }
 ]
